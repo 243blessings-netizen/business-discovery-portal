@@ -188,7 +188,7 @@ function Dashboard() {
               <p className="text-sm font-medium opacity-80">Safe-to-Spend this week</p>
               <p
                 data-testid="safe-to-spend"
-                className="mt-1 font-display text-4xl font-bold tracking-tight break-words tabular-nums"
+                className="mt-1 font-display text-3xl font-bold tracking-tight whitespace-nowrap sm:text-4xl tabular-nums"
               >
                 {formatMK(safeToSpend)}
               </p>
@@ -205,13 +205,13 @@ function Dashboard() {
           <div className="mt-4 grid grid-cols-2 gap-4 border-t border-primary-foreground/25 pt-3 text-sm">
             <div className="min-w-0">
               <p className="opacity-75">Checking (FDH Bank)</p>
-              <p data-testid="pot-checking" className="font-semibold break-words tabular-nums">
+              <p data-testid="pot-checking" className="font-semibold whitespace-nowrap tabular-nums">
                 {formatMK(balances.checking)}
               </p>
             </div>
             <div className="min-w-0">
               <p className="opacity-75">End-of-week target</p>
-              <p className="font-semibold break-words tabular-nums">{formatMK(target)}</p>
+              <p className="font-semibold whitespace-nowrap tabular-nums">{formatMK(target)}</p>
             </div>
           </div>
         </div>
@@ -223,7 +223,7 @@ function Dashboard() {
               <p className="text-xs text-muted-foreground">{w.hint}</p>
               <p
                 data-testid={`pot-${w.key}`}
-                className="mt-2 font-display text-xl font-bold break-words tabular-nums"
+                className="mt-2 font-display text-lg font-bold whitespace-nowrap sm:text-xl tabular-nums"
               >
                 {formatMK(balances[w.key])}
               </p>

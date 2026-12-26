@@ -143,7 +143,7 @@ function Review() {
             <p
               data-testid="variance"
               className={cn(
-                "mt-1 font-display text-3xl font-bold break-words tabular-nums",
+                "mt-1 font-display text-2xl font-bold whitespace-nowrap tabular-nums sm:text-3xl",
                 result.variance < 0 && "text-expense",
               )}
             >
@@ -198,10 +198,10 @@ function Review() {
                       {signed(r.variance)}
                     </span>
                   </th>
-                  <td className="px-2 py-3 text-right align-top tabular-nums">
+                  <td className="px-2 py-3 text-right align-top whitespace-nowrap tabular-nums">
                     {formatMK(r.planned)}
                   </td>
-                  <td className="px-4 py-3 text-right align-top font-bold tabular-nums">
+                  <td className="px-4 py-3 text-right align-top font-bold whitespace-nowrap tabular-nums">
                     {formatMK(r.actual)}
                   </td>
                 </tr>
@@ -212,8 +212,8 @@ function Review() {
                 <th scope="row" className="px-4 py-3 text-left">
                   Total
                 </th>
-                <td className="px-2 py-3 text-right tabular-nums">{formatMK(planned)}</td>
-                <td className="px-4 py-3 text-right tabular-nums">{formatMK(actual)}</td>
+                <td className="px-2 py-3 text-right whitespace-nowrap tabular-nums">{formatMK(planned)}</td>
+                <td className="px-4 py-3 text-right whitespace-nowrap tabular-nums">{formatMK(actual)}</td>
               </tr>
             </tfoot>
           </table>
@@ -231,13 +231,13 @@ function Review() {
             <dt className="text-muted-foreground">
               {weekOver ? "Checking at end of week" : "Checking now"}
             </dt>
-            <dd className="font-display text-lg font-bold break-words tabular-nums">
+            <dd className="font-display text-lg font-bold whitespace-nowrap tabular-nums">
               {formatMK(balances.checking)}
             </dd>
           </div>
           <div className="min-w-0">
             <dt className="text-muted-foreground">End-of-week target</dt>
-            <dd className="font-display text-lg font-bold break-words tabular-nums">
+            <dd className="font-display text-lg font-bold whitespace-nowrap tabular-nums">
               {formatMK(target)}
             </dd>
           </div>
