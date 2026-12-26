@@ -28,3 +28,9 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules
+- Signed-in pages live under `src/routes/_authenticated/` and read/write Lovable Cloud directly from the browser under owner-only row rules; why: the session is browser-only and every table is owner-scoped.
+- Budget rules (base/buffer spill, payday sweep, review status, week and payday dates) are pure functions in `src/lib/budget.ts`, money formatting/parsing in `src/lib/money.ts`, both tested in `src/test/`; why: one tested place per rule.
+- Balances and weekly totals come from the database functions `wallet_balances`, `week_line_spend`, `week_transfers`, never summed from loaded rows; why: row lists are capped.
+- Per-user settings and starting balances are columns on `profiles`; first-run rows are created by the `ensure_setup` database function called from the sign-in gate, not by a signup trigger; why: a failing trigger would block sign-up.
