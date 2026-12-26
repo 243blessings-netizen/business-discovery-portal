@@ -23,6 +23,7 @@ export type Database = {
           note: string
           occurred_on: string
           user_id: string
+          wallet: string
         }
         ComputedFields: never
         Insert: {
@@ -33,6 +34,7 @@ export type Database = {
           note?: string
           occurred_on?: string
           user_id?: string
+          wallet?: string
         }
         Update: {
           amount?: number
@@ -42,6 +44,7 @@ export type Database = {
           note?: string
           occurred_on?: string
           user_id?: string
+          wallet?: string
         }
         Relationships: [
           {
@@ -225,6 +228,34 @@ export type Database = {
         }
         Relationships: []
       }
+      week_closes: {
+        Row: {
+          action: string
+          amount: number
+          batch_id: string | null
+          closed_at: string
+          user_id: string
+          week_start: string
+        }
+        ComputedFields: never
+        Insert: {
+          action: string
+          amount: number
+          batch_id?: string | null
+          closed_at?: string
+          user_id?: string
+          week_start: string
+        }
+        Update: {
+          action?: string
+          amount?: number
+          batch_id?: string | null
+          closed_at?: string
+          user_id?: string
+          week_start?: string
+        }
+        Relationships: []
+      }
     }
     Views: {
       monthly_totals: {
@@ -239,7 +270,12 @@ export type Database = {
       }
     }
     Functions: {
+      close_week: {
+        Args: { p_action: string; p_amount: number; p_week_start: string }
+        Returns: undefined
+      }
       ensure_setup: { Args: Record<PropertyKey, never>; Returns: undefined }
+      reopen_week: { Args: { p_week_start: string }; Returns: undefined }
       wallet_balances: {
         Args: { as_of: string }
         Returns: {
