@@ -168,3 +168,50 @@ export function cycleSpendingReserve(
   const days = daysBetween(paydayISO, nextPayday(paydayISO, paydayDay));
   return Math.round((weeklyPlanned * days) / 7);
 }
+
+// ---------- pacing, buffer health and week close ----------
+
+type Plannable = { id: string; base_weekly: number; contingency_weekly: number };
+
+/** Days left until Sunday night, counting today. */
+export function daysLeftInWeek(today: string): number {
+  return daysBetween(today, weekEndOf(weekStartOf(today))) + 1;
+}
+
+/** Daily Safe-to-Spend Pace: what is left to spend divided by the days left until Sunday night. */
+export function dailyPace(remaining: number, today: string): number {
+  return Math.max(0, Math.floor(remaining / daysLeftInWeek(today)));
+}
+
+/** Base money not yet spent across the given lines. */
+export function baseLeft(items: readonly Plannable[], spentBy: ReadonlyMap<string, number>): number {
+  return round2(
+    items.reduce(
+      (sum, l) =>
+        sum + allocate(spentBy.get(l.id) ?? 0, Number(l.base_weekly), Number(l.contingency_weekly)).baseLeft,
+      0,
+    ),
+  );
+}
+
+/** Base and buffer money not yet spent across the given lines. */
+export function unusedPlan(items: readonly Plannable[], spentBy: ReadonlyMap<string, number>): number {
+  return round2(
+    items.reduce((sum, l) => {
+      const a = allocate(spentBy.get(l.id) ?? 0, Number(l.base_weekly), Number(l.contingency_weekly));
+      return sum + a.baseLeft + a.contingencyLeft;
+    }, 0),
+  );
+}
+
+/** A line is flagged once 80% of its Base and buffer combined is used. */
+export function lineHealth(spent: number, base: number, contingency: number) {
+  const limit = base + contingency;
+  const usedShare = limit > 0 ? spent / limit : 0;
+  return { usedShare, warn: limit > 0 && usedShare >= 0.8 };
+}
+
+/** Week close: the unused plan money that is really sitting in Checking above the target. */
+export function rolloverAmount(input: { unused: number; checking: number; target: number }): number {
+  return round2(Math.max(0, Math.min(input.unused, input.checking - input.target)));
+}
